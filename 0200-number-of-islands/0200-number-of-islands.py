@@ -2,24 +2,26 @@ class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
         visited = set()
         count = 0
-
-        for r in range(len(grid)):
-            for c in range(len(grid[0])):
+        for row in range(len(grid)):
+            for col in range(len(grid[0])):
                 
-                if grid[r][c] != "0" and (r,c) not in visited:
+                if (row, col) in visited:
+                    continue
+                
+                if grid[row][col] == "1":
                     count += 1
-                    self.dfs(r, c, visited, grid)
-
+                    self.dfs(row, col, visited, grid)
+                
         return count
-        
     
-    def dfs(self, r, c, visited, grid):
-        if r < 0 or c < 0 or r >= len(grid) or c >= len(grid[0]) or (r, c) in visited or grid[r][c] == "0":
-            return
-        
-        visited.add((r,c))
+    traverse = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
-        self.dfs(r+1, c, visited, grid)
-        self.dfs(r-1, c, visited, grid)
-        self.dfs(r, c+1, visited, grid)
-        self.dfs(r, c-1, visited, grid)
+    def dfs(self, row, col, visited, grid):
+        if (row, col) in visited or row < 0 or row >= len(grid) or col < 0 or col >= len(grid[0]) or grid[row][col] == "0":
+            return
+
+        visited.add((row, col))
+
+        for dr, dc in self.traverse:
+            self.dfs(row+dr , col+dc, visited, grid)
+ 
