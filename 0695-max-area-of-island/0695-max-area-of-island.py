@@ -18,11 +18,9 @@ class Solution:
             return 0
 
         visited.add((r,c))
-        area = 1
+        area = 0
         
         for dr, dc in self.traverse:
             area += self.dfs(r+dr, c+dc, visited, grid)
         
-        return area
-        
-        
+        return 1 + area
