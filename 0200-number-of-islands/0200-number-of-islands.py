@@ -7,7 +7,6 @@ class Solution:
                 
                 if grid[row][col] != "1" or (row, col) in visited:
                     continue
-                
                 count += 1
                 self.dfs(row, col, visited, grid)
                 
