@@ -1,21 +1,19 @@
 class Solution:
     def rob(self, nums: list[int]) -> int:
-        mem = {}
-        def dp(n: int):
-
-            if n >= len(nums):
+        max_loot = float('-inf')
+        @cache
+        def dp(i: int) -> int:
+            if i >= len(nums):
                 return 0
             
-            if n in mem:
-                return mem[n]
-            
-            take = nums[n] + dp(n+2)
-            skip = dp(n+1)
+            # Skip
+            skip_loot = dp(i+1)
 
-            mem[n] = max(take , skip)
-            return mem[n]
+            # Take
+            take_loot = nums[i] + dp(i+2)
+
+            max_loot = max(skip_loot, take_loot)
+            
+            return max_loot
 
         return dp(0)
-            
-
-        
