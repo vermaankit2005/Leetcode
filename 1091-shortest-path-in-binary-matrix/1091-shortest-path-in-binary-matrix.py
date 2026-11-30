@@ -1,32 +1,36 @@
-from collections import deque
+    
 class Solution:
     def shortestPathBinaryMatrix(self, grid: list[list[int]]) -> int:
-
-        if grid[0][0] == 1 or grid[len(grid) -1][len(grid[0]) - 1]:
+            
+        if grid[0][0] == 1 or grid[len(grid) - 1][len(grid[0]) - 1] == 1:
             return -1
 
-        que = deque()
-        que.append((0, 0))
-        visited = set()
-        visited.add((0, 0))
         length = 1
+        que = deque()
+        visited = set()
 
+        que.append((0, 0))
+        visited.add((0, 0))
         navigate = [(0, 1), (0 , -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (-1, 1), (1, -1)]
+            
         while que:
             for _ in range(len(que)):
-                r, c = que.popleft()
+                row, col = que.popleft()
                 
-                if r == len(grid) - 1 and c == len(grid[0]) - 1:
+                if row == len(grid) - 1 and col == len(grid[0]) - 1:
                     return length
 
-                for i , j in navigate:
-                    dr = r + i
-                    dc = c + j
+                for dr, dc in navigate:
+                    n_row = row + dr
+                    n_col = col + dc
 
-                    if dr >= 0 and dr < len(grid) and dc >= 0 and dc < len(grid[0]) and (dr, dc) not in visited and grid[dr][dc] == 0:
-                        que.append((dr, dc))
-                        visited.add((dr, dc))
-                
+                    if n_row < 0 or n_col < 0 or n_row >= len(grid) or n_col >= len(grid[0]) or (n_row, n_col) in visited or grid[n_row][n_col] == 1:
+                            continue
+                        
+                    que.append((n_row, n_col))
+                    visited.add((n_row, n_col))
+
             length += 1
-        
-        return -1
+
+        return -1     
+                
