@@ -1,6 +1,9 @@
 class Solution:
     def canCompleteCircuit(self, gas: list[int], cost: list[int]) -> int:
 
+        if sum(gas) < sum(cost):
+            return -1
+
         current_gas = 0
         i = 0
         solution = 0
@@ -13,8 +16,5 @@ class Solution:
 
             i += 1
 
-        if sum(gas) < sum(cost):
-            return -1
-        
         return solution
         
