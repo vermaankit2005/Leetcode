@@ -9,7 +9,7 @@ class Solution:
                 return 0
             
             min_jump = float('inf')
-            for j in range(nums[i], 0, -1):
+            for j in range(1, nums[i]+1):
 
                 min_jump = min(min_jump, 1 + dfs(i+j))
             
