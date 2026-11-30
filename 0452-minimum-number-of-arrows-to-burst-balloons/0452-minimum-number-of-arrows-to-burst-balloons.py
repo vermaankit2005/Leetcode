@@ -3,19 +3,19 @@ class Solution:
 
         points.sort(key=lambda x: x[0])
 
-        previous_end = points[0][1]
-        count = 1
-
-        i = 1
+        previous_end = float('inf')
+        count = 0
+        
+        i = 0
         while i < len(points):
-            if points[i][0] <= previous_end:
-                previous_end = min(previous_end, points[i][1])
-                i = i + 1
-                continue
-
             count += 1
             previous_end = points[i][1]
-            i = i + 1
+
+            while i < len(points) and points[i][0] <= previous_end:
+                previous_end = min(previous_end, points[i][1])
+                i += 1
         
-        return count
+        return count 
+
+
         
