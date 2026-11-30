@@ -1,17 +1,16 @@
 class Solution:
     def canJump(self, nums: list[int]) -> bool:
-        
-        max_range = nums[0]
-        
+
+        max_jump = nums[0]
+
         for i in range(1, len(nums)):
-            if i > max_range:
+            if i > max_jump:
                 return False
             
-            max_range = max(max_range, i + nums[i])
-        
+            max_jump = max(max_jump, i + nums[i])
+
+            if max_jump >= len(nums) - 1:
+                return True
+            
         return True
 
-
-
-
-        
