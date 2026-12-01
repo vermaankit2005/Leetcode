@@ -2,38 +2,35 @@ import heapq
 class Solution:
     def networkDelayTime(self, times: list[list[int]], n: int, k: int) -> int:
 
-        # init adj list
         adj = {}
-        for i in range(1, n+1):
-            adj[i] = []
-        
-        for s, d, w in times:
-            adj[s].append((d, w))
-        
+        shortest = {}
         heap = []
-        shortest_dst = {}
+        max_time = float('-inf')
+
+        for i in range(1, n + 1):
+            adj[i] = []
+
+        for src, dst, wgt in times:
+            adj[src].append((dst, wgt))
 
         heapq.heappush(heap, (0, k))
-        maximum_dst = -1
 
         while heap:
-            cur_wt, cur_node = heapq.heappop(heap)
-            if cur_node in shortest_dst:
+            cnw, cn = heapq.heappop(heap)
+            if cn in shortest:
                 continue
-            
-            shortest_dst[cur_node] = cur_wt
-            maximum_dst = max(maximum_dst, cur_wt)
+            max_time = max(max_time, cnw)
+            shortest[cn] = cnw
 
-            for nbr_node , nbr_wt in adj[cur_node]:
-                if nbr_node in shortest_dst:
+            for dst, wgt in adj[cn]:
+                if dst in shortest:
                     continue
-                heapq.heappush(heap, (cur_wt + nbr_wt, nbr_node))
+                heapq.heappush(heap, (cnw + wgt, dst))
 
-        if len(shortest_dst) < n:
+        if len(shortest) != n:
             return -1
 
-        return maximum_dst
-            
-
+        return max_time
         
+
         
