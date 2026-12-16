@@ -1,18 +1,20 @@
 class Solution:
-    def climbStairs(self, m: int) -> int:
-        mem = {}
-        def solve(n: int):
-            if n <= 0:
+    def climbStairs(self, n: int) -> int:
+
+        # how many distant ways to reach at i
+        @cache
+        def dp(i: int) -> int:
+            
+            if i <= 0:
                 return 0
-            if n == 1 or n == 2:
-                return n
+
+            if i == 1 or i == 2:
+                return i
             
-            if n in mem:
-                return mem[n]
-            
-            mem[n] = solve(n-1) + solve(n-2)
-            return mem[n]
+            return dp(i-1) + dp(i-2)
         
-        return solve(m)
-        
+        return dp(n)
+
+
+
         
